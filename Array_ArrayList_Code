@@ -1,0 +1,85 @@
+import java.util.ArrayList;
+
+public class DifferenceDemo {
+
+    public static void main(String[] args) {
+
+        // 1.Arrays vs ArrayList
+
+        // An ARRAY has a FIXED size initialized
+        int[] numbersArray = new int[7];  // size is permanently 7
+
+        // An ARRAYLIST can expand or contract as needed
+        ArrayList<Integer> numbersList = new ArrayList<>(); // size is flexible
+
+        // 2. Adding Values
+
+        // Arrays require you to assign to a specific index.
+        numbersArray[0] = 11;
+        numbersArray[1] = 22;
+        numbersArray[2] = 33;
+        // If you add a 6th element, it will error
+
+        // ArrayList uses the .add() method.
+        numbersList.add(11);
+        numbersList.add(22);
+        numbersList.add(33);
+        numbersList.add(44); 
+        // Allowed—ArrayList to expand automatically
+
+        // 3. Accessing values
+
+        // Arrays: use index directly
+        System.out.println("Array first element: " + numbersArray[0]);
+
+        // ArrayList: use get()
+        System.out.println("ArrayList first element: " + numbersList.get(0));
+
+
+        // 4. Changing Values
+
+        // Arrays: direct access
+        numbersArray[1] = 222;
+
+        // ArrayList: use set(index, value)
+        numbersList.set(1, 222);
+
+
+        // 5. Size of values
+
+        // Arrays: use length (fixed)
+        System.out.println("Array size: " + numbersArray.length);
+
+        // ArrayList: use size() (dynamic)
+        System.out.println("ArrayList size: " + numbersList.size());
+
+
+        // 6. Looping through values
+
+        System.out.println("\nLooping through ARRAY:");
+        for (int i = 0; i < numbersArray.length; i++) {
+            System.out.println("Index " + i + ": " + numbersArray[i]);
+        }
+
+        System.out.println("\nLooping through ARRAYLIST:");
+        for (int i = 0; i < numbersList.size(); i++) {
+            System.out.println("Index " + i + ": " + numbersList.get(i));
+        }
+
+        // 7. Removing Values
+
+        // Arrays do not allow you to remove slots, you must do it manually
+
+        // ArrayList makes removing slots easy:
+        numbersList.remove(2); // removes element at index 2
+        System.out.println("\nArrayList after removing index 2: " + numbersList);
+
+        // 8. Print Array vs ArrayList
+
+        System.out.println("\nArray printed directly:");
+        System.out.println(numbersArray);  // prints memory address
+
+        System.out.println("\nArrayList printed directly:");
+        System.out.println(numbersList);
+    }
+}
